@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerNova | ChatAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Markdown and HTML security libraries -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6ff;
+    color: #202546;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #fff;
+    padding: 26px 18px;
+    border-right: 1px solid #e8e9f5;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    color: #6554e8;
+    margin: 0 0 35px;
+}
+
+.nav {
+    display: block;
+    text-decoration: none;
+    color: #606783;
+    padding: 13px 14px;
+    border-radius: 12px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.nav.active,
+.nav:hover {
+    background: #efedff;
+    color: #5946dc;
+    font-weight: 700;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+}
+
+.top {
+    background: white;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e8e9f5;
+}
+
+.top h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.top p {
+    margin: 6px 0 0;
+    color: #7a819a;
+    font-size: 13px;
+}
+
+.chat {
+    flex: 1;
+    overflow: auto;
+    padding: 28px;
+    max-width: 950px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.welcome {
+    text-align: center;
+    padding: 28px 10px;
+}
+
+.orb {
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#6554e8,#c76be8);
+    color: white;
+    font-size: 32px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin: 18px 0 8px;
+}
+
+.welcome p {
+    color: #7a819a;
+    line-height: 1.6;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin: 24px auto;
+    max-width: 650px;
+}
+
+.suggest {
+    background: white;
+    border: 1px solid #e4e5f5;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: left;
+    color: #333b60;
+    cursor: pointer;
+    font: inherit;
+}
+
+.suggest:hover {
+    border-color: #8d80f2;
+    background: #faf9ff;
+}
+
+.msg {
+    display: flex;
+    margin: 18px 0;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.msg.user {
+    justify-content: flex-end;
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 14px 17px;
+    border-radius: 16px;
+    background: white;
+    border: 1px solid #e6e7f4;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .bubble {
+    background: #6554e8;
+    color: white;
+    border: 0;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #e9e5ff;
+    color: #6554e8;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.user .avatar {
+    background: #dceaff;
+    color: #3567b7;
+}
+
+/* AI RESPONSE FORMATTING */
+
+.bot .bubble {
+    white-space: normal;
+    line-height: 1.75;
+    overflow-x: auto;
+    color: #303650;
+}
+
+.bot .bubble h1,
+.bot .bubble h2,
+.bot .bubble h3,
+.bot .bubble h4 {
+    color: #5946dc;
+    margin: 18px 0 10px;
+    line-height: 1.4;
+}
+
+.bot .bubble h1 {
+    font-size: 22px;
+}
+
+.bot .bubble h2 {
+    font-size: 19px;
+}
+
+.bot .bubble h3 {
+    font-size: 17px;
+}
+
+.bot .bubble p {
+    margin: 10px 0;
+}
+
+.bot .bubble strong {
+    color: #242b50;
+    font-weight: 700;
+}
+
+.bot .bubble ul,
+.bot .bubble ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.bot .bubble li {
+    margin: 6px 0;
+}
+
+.bot .bubble table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 13px;
+    display: block;
+    overflow-x: auto;
+}
+
+.bot .bubble th,
+.bot .bubble td {
+    border: 1px solid #e1e3f0;
+    padding: 11px;
+    text-align: left;
+    min-width: 100px;
+}
+
+.bot .bubble th {
+    background: #efedff;
+    color: #5946dc;
+    font-weight: 700;
+}
+
+.bot .bubble tr:nth-child(even) {
+    background: #fafaff;
+}
+
+.bot .bubble blockquote {
+    border-left: 4px solid #6554e8;
+    padding: 8px 14px;
+    margin: 12px 0;
+    background: #f7f5ff;
+    color: #606783;
+    border-radius: 5px;
+}
+
+.bot .bubble pre {
+    background: #f3f4fa;
+    padding: 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.bot .bubble code {
+    background: #f0efff;
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.bot .bubble pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.bot .bubble a {
+    color: #6554e8;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.bot .bubble hr {
+    border: 0;
+    border-top: 1px solid #e4e5f5;
+    margin: 16px 0;
+}
+
+.composer-wrap {
+    padding: 15px 22px 22px;
+    background: linear-gradient(transparent,#f5f6ff 20%);
+}
+
+.composer {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #dddff1;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #242c6010;
+}
+
+.composer textarea {
+    flex: 1;
+    resize: none;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    padding: 10px;
+    min-width: 0;
+    max-height: 130px;
+}
+
+.send {
+    border: 0;
+    border-radius: 12px;
+    background: #6554e8;
+    color: white;
+    padding: 0 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.send:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.hint {
+    text-align: center;
+    font-size: 11px;
+    color: #858ba2;
+    margin: 10px;
+}
+
+.status {
+    font-size: 13px;
+    color: #767e98;
+    margin: 0 auto 10px;
+    max-width: 850px;
+}
+
+.error {
+    color: #c13b4b;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 68px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .brand:first-letter {
+        font-size: 22px;
+    }
+
+    .nav {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 4px;
+    }
+
+    .nav::first-letter {
+        font-size: 18px;
+    }
+
+    .chat {
+        padding: 15px;
+    }
+
+    .top {
+        padding: 18px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .bubble {
+        max-width: 88%;
+    }
+
+    .composer-wrap {
+        padding: 10px;
+    }
+
+    .send {
+        padding: 0 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<div class="brand">✦ CareerNova</div>
+
+<a class="nav" href="dashboard.html">⌂ Dashboard</a>
+<a class="nav" href="jobs.html">💼 Jobs</a>
+<a class="nav" href="resume.html">📄 Resume Analyzer</a>
+<a class="nav active" href="chatbot.html">✦ ChatAI</a>
+<a class="nav" href="login.html">↪ Sign out</a>
+
+</aside>
+
+<main class="main">
+
+<header class="top">
+<h2>CareerNova ChatAI ✨</h2>
+<p>Your AI career mentor · Ask about jobs, skills and interviews</p>
+</header>
+
+<section class="chat" id="chat">
+
+<div class="welcome" id="welcome">
+
+<div class="orb">✦</div>
+
+<h1>Hi there, future professional!</h1>
+
+<p>
+I'm your CareerNova AI mentor.
+What would you like to work on today?
+</p>
+
+<div class="suggestions">
+
+<button class="suggest">
+What skills should I learn for a Java developer job?
+</button>
+
+<button class="suggest">
+Create a 30-day web development learning plan.
+</button>
+
+<button class="suggest">
+How can I improve my resume as a fresher?
+</button>
+
+<button class="suggest">
+Give me 5 technical interview practice tips.
+</button>
+
+</div>
+</div>
+</section>
+
+<div class="composer-wrap">
+
+<p id="status" class="status"></p>
+
+<form class="composer" id="form">
+
+<textarea
+id="message"
+rows="1"
+placeholder="Ask about careers, skills, projects or interviews..."
+required></textarea>
+
+<button class="send" id="send" type="submit">
+Send ➤
+</button>
+
+</form>
+
+<p class="hint">
+AI answers can make mistakes. Verify important career and job information.
+</p>
+
+</div>
+
+</main>
+</div>
+
+<script>
+
+// GET HTML ELEMENTS
+
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+const form = document.getElementById("form");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+const statusBox = document.getElementById("status");
+
+
+// FORMAT AI RESPONSE USING MARKDOWN
+
+function formatBotMessage(element, text) {
+
+    if (typeof marked === "undefined" ||
+        typeof DOMPurify === "undefined") {
+
+        element.textContent = text;
+        return;
+    }
+
+    const html = marked.parse(text, {
+        gfm: true,
+        breaks: true
+    });
+
+    element.innerHTML = DOMPurify.sanitize(html);
+
+}
+
+
+// ADD CHAT MESSAGE
+
+function addMessage(text, who) {
+
+    const row = document.createElement("div");
+    row.className = "msg " + who;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+
+    avatar.textContent = who === "user" ? "Y" : "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    if (who === "bot") {
+
+        formatBotMessage(bubble, text);
+
+    } else {
+
+        bubble.textContent = text;
+
+    }
+
+    if (who === "user") {
+
+        row.append(bubble, avatar);
+
+    } else {
+
+        row.append(avatar, bubble);
+
+    }
+
+    chat.appendChild(row);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    return bubble;
+
+}
+
+
+// SEND MESSAGE TO BACKEND
+
+async function ask(text) {
+
+    text = text.trim();
+
+    if (!text || send.disabled) return;
+
+    welcome?.remove();
+
+    addMessage(text, "user");
+
+    input.value = "";
+
+    send.disabled = true;
+
+    statusBox.className = "status";
+
+    statusBox.textContent = "CareerNova ChatAI is thinking...";
+
+    const pending = addMessage("Thinking...", "bot");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/chatai",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: text
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw Error(
+                data.message ||
+                data.error ||
+                "Request failed. Check that the backend is running."
+            );
+
+        }
+
+        // DISPLAY FORMATTED AI RESPONSE
+
+        formatBotMessage(
+            pending,
+            data.reply || "No reply received. Please try again."
+        );
+
+    } catch (e) {
+
+        pending.textContent =
+            "Sorry, I couldn't connect to Groq. Please make sure the Spring Boot backend is running and your Groq API configuration is correct.";
+
+        statusBox.className = "status error";
+
+        statusBox.textContent = e.message;
+
+    } finally {
+
+        send.disabled = false;
+
+        if (!statusBox.classList.contains("error")) {
+            statusBox.textContent = "";
+        }
+
+        input.focus();
+
+        chat.scrollTop = chat.scrollHeight;
+
+    }
+
+}
+
+
+// FORM SUBMISSION
+
+form.addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    ask(input.value);
+
+});
+
+
+// SUGGESTION BUTTONS
+
+document.querySelectorAll(".suggest").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        ask(button.textContent);
+
+    });
+
+});
+
+
+// ENTER TO SEND MESSAGE
+
+input.addEventListener("keydown", e => {
+
+    if (e.key === "Enter" && !e.shiftKey) {
+
+        e.preventDefault();
+
+        form.requestSubmit();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

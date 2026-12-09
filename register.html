@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNova | Create Account</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <a class="brand" href="login.html"><span class="brand-mark">C</span> CareerNova</a>
+      <div class="hero-copy">
+        <span class="eyebrow">START SOMETHING GREAT</span>
+        <h1>Your future is full of <span>possibility.</span></h1>
+        <p>Create your account and take the first step toward your next career opportunity.</p>
+        <div class="feature"><span>✓</span><div><strong>One profile, more possibilities</strong><small>Keep your career journey in one place.</small></div></div>
+        <div class="feature"><span>✓</span><div><strong>Built around your goals</strong><small>Start planning what comes next.</small></div></div>
+      </div>
+      <p class="hero-foot">Small steps can lead to big things.</p>
+    </section>
+    <section class="auth-content">
+      <div class="auth-card">
+        <a class="brand mobile-brand" href="login.html"><span class="brand-mark">C</span> CareerNova</a>
+        <span class="eyebrow">JOIN CAREERNOVA</span>
+        <h2>Create your account</h2>
+        <p class="muted">Fill in the details below to get started.</p>
+        <form id="registerForm">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Your full name" autocomplete="name" required>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Create a password (8+ characters)" autocomplete="new-password" minlength="8" required>
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Type your password again" autocomplete="new-password" minlength="8" required>
+          <p id="registerMessage" class="form-message" aria-live="polite"></p>
+          <button id="registerButton" class="primary-button" type="submit">Create Account <span>→</span></button>
+        </form>
+        <p class="switch-text">Already have an account? <a href="login.html">Sign in</a></p>
+        <p class="security-note">Your information stays in your CareerNova account.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

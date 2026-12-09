@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNova | Find Jobs</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body.jobs-page {
+      margin: 0;
+      background: #f5f7fc;
+      color: #172033;
+      font-family: Inter, sans-serif;
+    }
+
+    .jobs-container { max-width: 1440px; margin: auto; padding: 28px; }
+
+    .jobs-header {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .jobs-header h1 { margin: 8px 0; font-size: 30px; }
+    .jobs-header p { color: #788197; line-height: 1.6; }
+    .back-link { color: #5546e8; text-decoration: none; font-weight: 700; }
+
+    .jobs-hero {
+      padding: 30px; border-radius: 20px; color: white;
+      background: linear-gradient(120deg, #34208c, #6959ed);
+      margin-bottom: 30px;
+    }
+
+    .jobs-hero h2 { font-size: 28px; margin: 0 0 10px; }
+    .jobs-hero p { color: #eeecff; }
+
+    .job-search {
+      display: flex; gap: 10px; margin-top: 22px;
+    }
+
+    .job-search input, .department-filter {
+      min-width: 0; padding: 14px; border: 1px solid #e1e5ef;
+      border-radius: 10px; background: white; font: inherit;
+    }
+
+    .job-search input { flex: 1; }
+    .job-search button {
+      border: 0; border-radius: 10px; padding: 14px 22px;
+      color: #5546e8; background: white; font-weight: 800; cursor: pointer;
+    }
+
+    .jobs-section-title {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+      margin: 28px 0 16px;
+    }
+
+    .jobs-section-title h2 { margin: 0; font-size: 22px; }
+    .jobs-section-title p { color: #788197; font-size: 13px; }
+
+    .department-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .department-card {
+      overflow: hidden; padding: 0; text-align: left;
+      border: 2px solid transparent; border-radius: 15px;
+      background: white; cursor: pointer;
+      box-shadow: 0 4px 14px #27345b0b;
+      transition: .2s;
+    }
+
+    .department-card:hover, .department-card.selected {
+      border-color: #6959ed; transform: translateY(-2px);
+    }
+
+    .department-card img {
+      width: 100%; height: 112px; object-fit: cover; display: block;
+    }
+
+    .department-info { padding: 14px; }
+    .department-info strong { display: block; font-size: 13px; line-height: 1.5; }
+    .department-info span { display: block; margin-top: 7px; color: #6554eb; font-size: 12px; font-weight: 800; }
+
+    .job-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin: 30px 0 16px;
+    }
+
+    .job-toolbar h2 { margin: 0; font-size: 22px; }
+    .job-toolbar select {
+      padding: 10px; border: 1px solid #e1e5ef;
+      border-radius: 9px; background: white;
+    }
+
+    .jobs-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .job-card {
+      overflow: hidden; border: 1px solid #e8ecf4;
+      border-radius: 16px; background: white;
+      box-shadow: 0 4px 14px #27345b0b;
+    }
+
+    .job-card > img {
+      display: block; width: 100%; height: 155px; object-fit: cover;
+      background: #eeecff;
+    }
+
+    .job-card-body { padding: 18px; }
+    .job-dept {
+      display: inline-block; padding: 5px 8px; border-radius: 7px;
+      color: #5546e8; background: #eeecff; font-size: 10px; font-weight: 800;
+    }
+
+    .job-card h3 { margin: 13px 0 7px; font-size: 17px; }
+    .job-company { margin: 0 0 13px; color: #737d92; font-size: 13px; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+    .job-meta span { color: #5d667c; font-size: 12px; }
+    .job-salary { font-weight: 800; font-size: 14px; margin: 12px 0; }
+    .skills-label { margin: 16px 0 8px; font-size: 12px; font-weight: 800; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .skill-tag {
+      padding: 6px 8px; border-radius: 6px;
+      background: #f0f2f8; color: #525d73; font-size: 11px;
+    }
+
+    .details-button {
+      width: 100%; margin-top: 18px; padding: 12px;
+      border: 1px solid #6959ed; border-radius: 9px;
+      background: white; color: #5546e8;
+      font-weight: 800; cursor: pointer;
+    }
+
+    .details-button:hover { background: #eeecff; }
+
+    .no-jobs {
+      grid-column: 1 / -1; padding: 40px; text-align: center;
+      background: white; border-radius: 14px; color: #788197;
+    }
+
+    dialog {
+      width: min(560px, calc(100% - 30px)); max-height: 85vh;
+      overflow-y: auto; border: 0; border-radius: 16px;
+      padding: 26px; box-shadow: 0 20px 80px #10142c44;
+    }
+
+    dialog::backdrop { background: #10142c99; }
+    dialog h2 { margin-top: 0; }
+    dialog p { line-height: 1.8; color: #5f687c; }
+    .close-dialog {
+      padding: 10px 16px; border: 0; border-radius: 8px;
+      background: #5546e8; color: white; font-weight: 700; cursor: pointer;
+    }
+
+    @media (max-width: 1000px) {
+      .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .jobs-container { padding: 16px; }
+      .jobs-grid, .department-grid { grid-template-columns: 1fr; }
+      .job-search { flex-direction: column; }
+      .jobs-hero { padding: 22px; }
+      .jobs-hero h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+
+<body class="jobs-page">
+  <main class="jobs-container">
+
+    <header class="jobs-header">
+      <div>
+        <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+        <h1>Find Your Dream Job</h1>
+        <p>Explore opportunities, discover required skills, and learn more about each role.</p>
+      </div>
+      <a class="back-link" href="dashboard.html">CareerNova Home ↗</a>
+    </header>
+
+    <section class="jobs-hero">
+      <h2>Discover your next opportunity.</h2>
+      <p>Explore jobs across 8 departments and find roles that match your skills.</p>
+      <div class="job-search">
+        <input id="jobSearch" type="search" placeholder="Search job title, company, or skill...">
+        <button id="searchButton" type="button">Search</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="jobs-section-title">
+        <div>
+          <h2>Explore Departments</h2>
+          <p>Choose a department to view its jobs.</p>
+        </div>
+        <select id="departmentFilter" class="department-filter" aria-label="Filter by department">
+          <option value="all">All Departments</option>
+        </select>
+      </div>
+      <div id="departmentGrid" class="department-grid"></div>
+    </section>
+
+    <section>
+      <div class="job-toolbar">
+        <div>
+          <h2 id="jobsHeading">Available Jobs</h2>
+          <p id="jobCount">Loading jobs...</p>
+        </div>
+        <select id="jobTypeFilter" aria-label="Filter by job type">
+          <option value="all">All Job Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Internship">Internship</option>
+          <option value="Remote">Remote</option>
+        </select>
+      </div>
+      <div id="jobsGrid" class="jobs-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="jobDialog">
+    <div id="jobDetails"></div>
+    <button id="closeDialog" class="close-dialog" type="button">Close Details</button>
+  </dialog>
+
+<script>
+const departments=[
+{id:"CSE",name:"Computer Science (CSE)",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"},
+{id:"ECE",name:"Electronics & Communication (ECE)",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"},
+{id:"ME",name:"Mechanical Engineering (ME)",image:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800"},
+{id:"CE",name:"Civil Engineering (CE)",image:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800"},
+{id:"CHE",name:"Chemical Engineering (CHE)",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800"},
+{id:"IT",name:"Information Technology (IT)",image:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800"},
+{id:"EEE",name:"Electrical Engineering (EEE)",image:"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800"},
+{id:"MBA",name:"Business & Management (MBA)",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"}
+];
+
+const data={
+CSE:{
+roles:["Software Developer","Java Developer","Python Developer","Frontend Developer","Backend Developer","Full Stack Developer","AI/ML Engineer","Data Scientist","Cybersecurity Analyst","Cloud Engineer","DevOps Engineer","Mobile App Developer","QA Automation Engineer","Database Developer","Software Test Engineer"],
+companies:["TCS","Infosys","Wipro","Google","Amazon","Microsoft","Zoho","Accenture","HCLTech","IBM","Oracle","Tech Mahindra","Capgemini","Cognizant","Deloitte"],
+tech:"Java, Python, C, C++, JavaScript, SQL, HTML, CSS, Git",
+image:"photo-1498050108023-c5249f4df085"
+},
+ECE:{
+roles:["Embedded Engineer","VLSI Design Engineer","Hardware Engineer","PCB Design Engineer","Firmware Developer","Electronics Engineer","RF Engineer","Signal Processing Engineer","Telecom Engineer","IoT Engineer","ASIC Design Engineer","Chip Design Engineer","Testing Engineer","Robotics Engineer","Communication Engineer"],
+companies:["Qualcomm","Intel","Samsung","Bosch","Texas Instruments","NVIDIA","Cisco","Honeywell","Sony","AMD","Siemens","ABB","MediaTek","Ericsson","L&T"],
+tech:"C, C++, Embedded C, Verilog, VHDL, MATLAB, Microcontrollers",
+image:"photo-1518770660439-4636190af475"
+},
+ME:{
+roles:["Mechanical Design Engineer","CAD Engineer","Production Engineer","Quality Engineer","Robotics Engineer","Automotive Engineer","HVAC Engineer","Maintenance Engineer","Manufacturing Engineer","Industrial Engineer","Thermal Engineer","Design Analyst","Product Development Engineer","Mechatronics Engineer","R&D Engineer"],
+companies:["Tata Motors","Mahindra","Hyundai","Ford","BMW","Bosch","L&T","Ashok Leyland","TVS Motors","Caterpillar","Siemens","Volvo","Bajaj Auto","Renault","Toyota"],
+tech:"AutoCAD, SolidWorks, CATIA, Creo, ANSYS, MATLAB",
+image:"photo-1581092160562-40aa08e78837"
+},
+CE:{
+roles:["Site Engineer","Structural Engineer","Planning Engineer","Quantity Surveyor","BIM Engineer","Highway Engineer","Geotechnical Engineer","Survey Engineer","Construction Engineer","Estimation Engineer","Environmental Engineer","Project Engineer","Design Engineer","Quality Control Engineer","Transportation Engineer"],
+companies:["L&T","Tata Projects","Shapoorji Pallonji","Adani Group","NCC Limited","Afcons","DLF","Godrej Properties","Oberoi Realty","J Kumar","HCC","Reliance","GMR","Sobha","Prestige"],
+tech:"AutoCAD, STAAD Pro, Revit, Civil 3D, Excel, BIM",
+image:"photo-1503387762-592deb58ef4e"
+},
+CHE:{
+roles:["Process Engineer","Production Engineer","Chemical Plant Engineer","Quality Control Engineer","Safety Engineer","Process Design Engineer","Research Associate","Environmental Engineer","Lab Engineer","Petrochemical Engineer","Materials Engineer","Plant Operations Engineer","Water Treatment Engineer","Energy Engineer","R&D Chemist"],
+companies:["Reliance Industries","ONGC","IOCL","BPCL","HPCL","GAIL","Tata Chemicals","Asian Paints","Dr Reddys","Lupin","Cipla","BASF","Dow","Aditya Birla","Hindustan Unilever"],
+tech:"Aspen Plus, MATLAB, AutoCAD, Excel, Process Simulation, Python",
+image:"photo-1532094349884-543bc11b234d"
+},
+IT:{
+roles:["IT Support Engineer","Network Engineer","Cloud Administrator","System Administrator","Database Administrator","IT Security Analyst","Technical Support Engineer","Systems Analyst","IT Project Coordinator","Site Reliability Engineer","Cloud Architect","Network Security Engineer","Data Engineer","Application Support Engineer","IT Consultant"],
+companies:["Cisco","Microsoft","IBM","Accenture","Infosys","Wipro","TCS","HCLTech","Oracle","Amazon","Google","Deloitte","Cognizant","Capgemini","Tech Mahindra"],
+tech:"Linux, AWS, Azure, SQL, Python, Networking, Java, PowerShell",
+image:"photo-1558494949-ef010cbdcc31"
+},
+EEE:{
+roles:["Electrical Design Engineer","Power Systems Engineer","Electrical Site Engineer","Automation Engineer","Control Systems Engineer","Power Electronics Engineer","PLC Engineer","Renewable Energy Engineer","Electrical Maintenance Engineer","Instrumentation Engineer","Grid Engineer","Substation Engineer","Solar Design Engineer","Energy Analyst","Electrical Testing Engineer"],
+companies:["Siemens","ABB","Schneider Electric","GE","BHEL","Tata Power","Adani Power","L&T","Havells","Hitachi Energy","Vestas","Suzlon","Crompton","Bajaj Electricals","NTPC"],
+tech:"MATLAB, AutoCAD Electrical, PLC, SCADA, ETAP, Electrical CAD",
+image:"photo-1473341304170-971dccb5ac1e"
+},
+MBA:{
+roles:["Business Analyst","HR Executive","Marketing Executive","Financial Analyst","Operations Analyst","Product Manager","Sales Manager","Project Coordinator","Market Research Analyst","Business Development Executive","Digital Marketing Executive","Management Trainee","Recruitment Specialist","Finance Associate","Operations Manager"],
+companies:["Deloitte","KPMG","EY","PwC","Accenture","TCS","Infosys","Amazon","Flipkart","HDFC Bank","ICICI Bank","Reliance","Wipro","Cognizant","IBM"],
+tech:"Excel, Power BI, SQL, Tableau, SAP, MS Office",
+image:"photo-1460925895917-afdab827c52f"
+}
+};
+
+const photoIds=[
+"photo-1498050108023-c5249f4df085",
+"photo-1522071820081-009f0129c71c",
+"photo-1519389950473-47ba0277781c",
+"photo-1551288049-bebda4e38f71",
+"photo-1451187580459-43490279c0fa",
+"photo-1516321318423-f06f85e504b3",
+"photo-1521737711867-e3b97375f902",
+"photo-1518770660439-4636190af475",
+"photo-1581092160562-40aa08e78837",
+"photo-1503387762-592deb58ef4e",
+"photo-1532094349884-543bc11b234d",
+"photo-1558494949-ef010cbdcc31",
+"photo-1473341304170-971dccb5ac1e",
+"photo-1460925895917-afdab827c52f",
+"photo-1486406146926-c627a92ad1ab"
+];
+
+const jobs=[];
+departments.forEach(d=>{
+const x=data[d.id];
+x.roles.forEach((role,i)=>{
+const company=x.companies[i];
+jobs.push({
+id:d.id+"-"+i,
+department:d.id,
+departmentName:d.name,
+title:role,
+company:company,
+location:["Chennai","Bengaluru","Hyderabad","Pune","Mumbai"][i%5],
+type:i%5===4?"Internship":i%4===3?"Remote":"Full-time",
+salary:"₹"+(3+i%6)+"–"+(6+i%9)+" LPA",
+experience:i%3===0?"Freshers can apply":i%3===1?"0–2 years":"1–3 years",
+tech:x.tech,
+skills:["Communication","Problem Solving","Teamwork"],
+image:"https://images.unsplash.com/"+photoIds[i]+"?auto=format&fit=crop&w=800&q=80",
+description:"The "+role+" position at "+company+" involves working on professional projects, developing technical knowledge and collaborating with team members.",
+qualification:"B.Tech / B.E in "+d.name,
+responsibilities:"Work on assigned projects, develop solutions, maintain documentation, complete tasks and collaborate with the team."
+});
+});
+});
+
+const departmentGrid=document.getElementById("departmentGrid");
+const departmentFilter=document.getElementById("departmentFilter");
+const jobsGrid=document.getElementById("jobsGrid");
+const search=document.getElementById("jobSearch");
+const typeFilter=document.getElementById("jobTypeFilter");
+const dialog=document.getElementById("jobDialog");
+const details=document.getElementById("jobDetails");
+let selected="all";
+
+departments.forEach(d=>{
+departmentFilter.add(new Option(d.name,d.id));
+const card=document.createElement("button");
+card.type="button";
+card.className="department-card";
+card.innerHTML=`<img src="${d.image}" alt="${d.name}"><div class="department-info"><strong>${d.name}</strong><span>15 available jobs</span></div>`;
+card.onclick=()=>selectDepartment(d.id);
+departmentGrid.appendChild(card);
+});
+
+function selectDepartment(id){
+selected=id;
+departmentFilter.value=id;
+document.querySelectorAll(".department-card").forEach((c,i)=>c.classList.toggle("selected",departments[i].id===id));
+renderJobs();
+}
+
+function renderJobs(){
+const q=search.value.toLowerCase().trim();
+const type=typeFilter.value;
+const filtered=jobs.filter(j=>(selected==="all"||j.department===selected)&&(type==="all"||j.type===type)&&[j.title,j.company,j.location,j.departmentName,j.tech,...j.skills].join(" ").toLowerCase().includes(q));
+
+document.getElementById("jobsHeading").textContent=selected==="all"?"Available Jobs":departments.find(d=>d.id===selected).name;
+document.getElementById("jobCount").textContent=filtered.length+" available jobs";
+jobsGrid.innerHTML="";
+
+if(!filtered.length){
+jobsGrid.innerHTML='<div class="no-jobs">No matching jobs found.</div>';
+return;
+}
+
+filtered.forEach(j=>{
+const card=document.createElement("article");
+card.className="job-card";
+card.innerHTML=`
+<img src="${j.image}" alt="${j.company}" loading="lazy">
+<div class="job-card-body">
+<span class="job-dept">${j.department}</span>
+<h3>${j.title}</h3>
+<p class="job-company">${j.company}</p>
+<div class="job-meta"><span>📍 ${j.location}</span><span>◷ ${j.type}</span></div>
+<div class="job-salary">${j.salary}</div>
+<div class="skills-label">Skills Required</div>
+<div class="skills-list">${j.skills.map(s=>`<span class="skill-tag">${s}</span>`).join("")}</div>
+<button class="details-button" data-job-id="${j.id}">View Job Details</button>
+</div>`;
+jobsGrid.appendChild(card);
+});
+}
+
+jobsGrid.addEventListener("click",e=>{
+const btn=e.target.closest("[data-job-id]");
+if(!btn)return;
+const j=jobs.find(x=>x.id===btn.dataset.jobId);
+details.innerHTML=`
+<span class="job-dept">${j.department}</span>
+<h2>${j.title}</h2>
+<p><strong>Company:</strong> ${j.company}</p>
+<p><strong>Department:</strong> ${j.departmentName}</p>
+<p><strong>Location:</strong> ${j.location}</p>
+<p><strong>Job Type:</strong> ${j.type}</p>
+<p><strong>Salary:</strong> ${j.salary}</p>
+<p><strong>Experience Required:</strong> ${j.experience}</p>
+<h3>Job Description</h3><p>${j.description}</p>
+<h3>Programming Languages / Technical Skills</h3><p>${j.tech}</p>
+<h3>Soft Skills</h3>
+<div class="skills-list">${j.skills.map(s=>`<span class="skill-tag">${s}</span>`).join("")}</div>
+<h3>Educational Qualification</h3><p>${j.qualification}</p>
+<h3>Roles and Responsibilities</h3><p>${j.responsibilities}</p>
+<p><em>CareerNova demonstration listings. Company vacancies, salary and eligibility are illustrative and should be verified with the employer.</em></p>`;
+dialog.showModal();
+});
+
+document.getElementById("closeDialog").onclick=()=>dialog.close();
+document.getElementById("searchButton").onclick=renderJobs;
+search.addEventListener("input",renderJobs);
+departmentFilter.addEventListener("change",()=>selectDepartment(departmentFilter.value));
+typeFilter.addEventListener("change",renderJobs);
+renderJobs();
+</script>
+</body>
+</html>

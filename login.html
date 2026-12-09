@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNova | Sign In</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <a class="brand" href="login.html"><span class="brand-mark">C</span> CareerNova</a>
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h1>Make your next career move <span>count.</span></h1>
+        <p>Discover opportunities, build your confidence, and take the next step toward a career you love.</p>
+        <div class="feature"><span>✓</span><div><strong>Find your direction</strong><small>Keep your career goals in focus.</small></div></div>
+        <div class="feature"><span>✓</span><div><strong>Grow with confidence</strong><small>Build skills for what's next.</small></div></div>
+      </div>
+      <p class="hero-foot">A brighter future starts with one step.</p>
+    </section>
+    <section class="auth-content">
+      <div class="auth-card">
+        <a class="brand mobile-brand" href="login.html"><span class="brand-mark">C</span> CareerNova</a>
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Enter your details to continue your journey.</p>
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <p id="loginMessage" class="form-message" aria-live="polite"></p>
+          <button id="loginButton" class="primary-button" type="submit">Sign In <span>→</span></button>
+        </form>
+        <p class="switch-text">Don't have an account? <a href="register.html">Create one</a></p>
+        <p class="security-note">Your next opportunity is waiting.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

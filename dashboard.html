@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNova | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+      <a class="brand dark-brand" href="dashboard.html">
+        <span class="brand-mark">C</span> CareerNova
+      </a>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="sidebar-menu">
+        <a class="sidebar-link active" href="dashboard.html">⌂ &nbsp; Dashboard</a>
+        <a class="sidebar-link" href="jobs.html">▤ &nbsp; Find Jobs</a>
+        <a class="sidebar-link" href="resume.html">▧ &nbsp; Resume Analyzer</a>
+        <a class="sidebar-link" href="chatbot.html">✧ &nbsp; AI Career Assistant</a>
+        <a class="sidebar-link" href="interview-practice.html">◎ &nbsp; Interview Practice</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>Your next opportunity starts here.</p>
+        <button id="logoutButton" class="outline-button" type="button">
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content">
+
+      <header class="dashboard-topbar">
+        <div>
+          <p class="eyebrow">YOUR CAREER SPACE</p>
+          <h1>Dashboard</h1>
+        </div>
+
+        <div class="user-profile">
+          <div class="user-avatar">U</div>
+          <div>
+            <strong id="dashboardUserName">Welcome!</strong>
+            <p>Career Explorer</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="welcome-panel">
+        <div>
+          <p class="welcome-label">YOUR FUTURE STARTS TODAY</p>
+          <h2>Build your future with CareerNova.</h2>
+          <p>Discover opportunities, improve your resume, and prepare for your dream job.</p>
+          <a class="primary-button" href="jobs.html">Explore Jobs &rarr;</a>
+        </div>
+        <div class="welcome-symbol">✦</div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <h2>Your Career Toolkit</h2>
+            <p>Everything you need to take the next step.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="dashboard-tile">
+            <span class="tile-icon">↗</span>
+            <h3>Find Your Next Job</h3>
+            <p>Explore job opportunities and discover roles that fit your goals.</p>
+            <a href="jobs.html">Explore jobs →</a>
+          </article>
+
+          <article class="dashboard-tile">
+            <span class="tile-icon">▧</span>
+            <h3>Resume Analyzer</h3>
+            <p>Review your resume and find areas where you can improve.</p>
+            <a href="resume.html">Analyze resume →</a>
+          </article>
+
+          <article class="dashboard-tile">
+            <span class="tile-icon">✧</span>
+            <h3>AI Career Assistant</h3>
+            <p>Get guidance for career choices, skills, and job preparation.</p>
+            <a href="chatbot.html">Chat with AI →</a>
+          </article>
+
+          <article class="dashboard-tile">
+            <span class="tile-icon">◎</span>
+            <h3>Interview Practice</h3>
+            <p>Practice 20 questions based on your department and job type.</p>
+            <a href="interview-practice.html">Start practice →</a>
+          </article>
+
+        </div>
+      </section>
+
+      <p class="dashboard-note">
+        Keep learning, keep growing, and take one step toward your career every day.
+      </p>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
